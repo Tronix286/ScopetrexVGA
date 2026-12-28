@@ -30,6 +30,7 @@ target_link_libraries(ScopetrexVGA
         pico_stdlib
         DispHSTX
 	hardware_adc
+        hardware_flash
 )
 
 target_include_directories(ScopetrexVGA PUBLIC ${CMAKE_CURRENT_LIST_DIR})
@@ -38,6 +39,6 @@ target_compile_options(ScopetrexVGA PRIVATE -include ${CMAKE_CURRENT_LIST_DIR}/c
 # RISC-V
 # target_compile_definitions(ScopetrexVGA PRIVATE RISCV=1)
 
-pico_enable_stdio_usb(ScopetrexVGA 1)
+pico_enable_stdio_usb(ScopetrexVGA 0)
 pico_enable_stdio_uart(ScopetrexVGA 0)
 pico_add_extra_outputs(ScopetrexVGA)
